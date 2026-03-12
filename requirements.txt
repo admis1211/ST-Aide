@@ -1,0 +1,11 @@
+Flask
+flask-cors
+python-docx
+requests
+werkzeug
+python-dotenv
+pyinstaller
+pywebview
+pandas
+openpyxl
+chardet

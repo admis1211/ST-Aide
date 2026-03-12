@@ -1,0 +1,590 @@
+/* 科幻风格样式 */
+
+/* 霓虹文字效果 */
+.neon-text {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor, 0 0 20px currentColor;
+    animation: neonPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes neonPulse {
+    from {
+        text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor, 0 0 20px currentColor;
+    }
+    to {
+        text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor, 0 0 40px currentColor;
+    }
+}
+
+/* 霓虹边框效果 */
+.neon-border {
+    position: relative;
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 10px var(--shadow-color), inset 0 0 10px var(--shadow-color);
+    animation: borderGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes borderGlow {
+    from {
+        box-shadow: 0 0 10px var(--shadow-color), inset 0 0 10px var(--shadow-color);
+    }
+    to {
+        box-shadow: 0 0 20px var(--shadow-color), inset 0 0 20px var(--shadow-color);
+    }
+}
+
+/* 粒子流动进度条 */
+.progress-fill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    animation: particleFlow 2s linear infinite;
+}
+
+@keyframes particleFlow {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* 故障艺术效果 */
+.glitch {
+    position: relative;
+    animation: glitch 3s infinite;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% {
+        transform: translate(0);
+    }
+    91% {
+        transform: translate(-2px, 2px);
+        color: var(--neon-red);
+    }
+    92% {
+        transform: translate(2px, -2px);
+        color: var(--neon-cyan);
+    }
+    93% {
+        transform: translate(-2px, -2px);
+        color: var(--neon-purple);
+    }
+    94% {
+        transform: translate(2px, 2px);
+        color: var(--neon-green);
+    }
+    95% {
+        transform: translate(-2px, 2px);
+        color: var(--neon-blue);
+    }
+    96% {
+        transform: translate(2px, -2px);
+        color: var(--neon-cyan);
+    }
+    97% {
+        transform: translate(-2px, -2px);
+        color: var(--neon-red);
+    }
+    98% {
+        transform: translate(2px, 2px);
+        color: var(--neon-purple);
+    }
+    99% {
+        transform: translate(-2px, 2px);
+        color: var(--neon-green);
+    }
+}
+
+/* AI消息流光效果 */
+.message.assistant .message-content {
+    position: relative;
+    overflow: hidden;
+}
+
+.message.assistant .message-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.3), transparent);
+    animation: blueStream 3s ease-in-out infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.message.assistant .message-content > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes blueStream {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* 脉冲粒子加载动画 */
+.loading-particles .particle {
+    width: 10px;
+    height: 10px;
+    background-color: var(--neon-cyan);
+    border-radius: 50%;
+    animation: particlePulse 1.5s ease-in-out infinite;
+}
+
+.loading-particles .particle:nth-child(2) {
+    animation-delay: 0.2s;
+    background-color: var(--neon-purple);
+}
+
+.loading-particles .particle:nth-child(3) {
+    animation-delay: 0.4s;
+    background-color: var(--neon-green);
+}
+
+.loading-particles .particle:nth-child(4) {
+    animation-delay: 0.6s;
+    background-color: var(--neon-blue);
+}
+
+.loading-particles .particle:nth-child(5) {
+    animation-delay: 0.8s;
+    background-color: var(--neon-red);
+}
+
+@keyframes particlePulse {
+    0%, 100% {
+        transform: scale(0.5);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 1;
+        box-shadow: 0 0 15px currentColor;
+    }
+}
+
+/* 全息投影效果 */
+.hologram {
+    position: relative;
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(157, 0, 255, 0.1));
+    border: 1px solid rgba(0, 255, 255, 0.5);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1);
+    animation: hologramFlicker 2s ease-in-out infinite alternate;
+}
+
+@keyframes hologramFlicker {
+    from {
+        opacity: 0.8;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1);
+    }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.5), inset 0 0 30px rgba(0, 255, 255, 0.2);
+    }
+}
+
+/* 错误提示全息效果 */
+.error-content {
+    background: linear-gradient(135deg, rgba(255, 0, 102, 0.1), rgba(157, 0, 255, 0.1));
+    border: 1px solid rgba(255, 0, 102, 0.5);
+    box-shadow: 0 0 20px rgba(255, 0, 102, 0.3), inset 0 0 20px rgba(255, 0, 102, 0.1);
+    animation: errorHologram 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes errorHologram {
+    from {
+        opacity: 0.8;
+        box-shadow: 0 0 20px rgba(255, 0, 102, 0.3), inset 0 0 20px rgba(255, 0, 102, 0.1);
+    }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 30px rgba(255, 0, 102, 0.5), inset 0 0 30px rgba(255, 0, 102, 0.2);
+    }
+}
+
+/* 按钮悬停光效 */
+.upload-btn:hover,
+.clear-btn:hover,
+.send-btn:hover,
+.error-close:hover {
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-btn:hover::before,
+.clear-btn:hover::before,
+.send-btn:hover::before,
+.error-close:hover::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: buttonRipple 0.6s ease-out;
+}
+
+@keyframes buttonRipple {
+    to {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+/* 文档加载提示动画 */
+.doc-loaded {
+    animation: docLoadedPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes docLoadedPulse {
+    from {
+        box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+    }
+}
+
+/* Markdown样式 - 代码块 */
+.message-content pre {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 12px;
+    overflow-x: auto;
+    margin: 10px 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.message-content code {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    color: var(--neon-cyan);
+}
+
+.message-content pre code {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    color: var(--text-primary);
+}
+
+/* Markdown样式 - 标题 */
+.message-content h1,
+.message-content h2,
+.message-content h3,
+.message-content h4,
+.message-content h5,
+.message-content h6 {
+    color: var(--neon-cyan);
+    margin: 10px 0;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.message-content h1 {
+    font-size: 20px;
+}
+
+.message-content h2 {
+    font-size: 18px;
+}
+
+.message-content h3 {
+    font-size: 16px;
+}
+
+.message-content h4,
+.message-content h5,
+.message-content h6 {
+    font-size: 14px;
+}
+
+/* Markdown样式 - 列表 */
+.message-content ul,
+.message-content ol {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.message-content li {
+    margin: 5px 0;
+}
+
+.message-content ul li {
+    list-style-type: disc;
+}
+
+.message-content ol li {
+    list-style-type: decimal;
+}
+
+/* Markdown样式 - 引用 */
+.message-content blockquote {
+    border-left: 3px solid var(--neon-cyan);
+    padding-left: 15px;
+    margin: 10px 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Markdown样式 - 链接 */
+.message-content a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--neon-cyan);
+    transition: all var(--transition-fast);
+}
+
+.message-content a:hover {
+    color: var(--neon-purple);
+    border-bottom-color: var(--neon-purple);
+    text-shadow: 0 0 5px var(--neon-purple);
+}
+
+/* Markdown样式 - 代码容器 */
+.message-content .code-container {
+    margin: 15px 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 代码头部 */
+.message-content .code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* 代码语言标签 */
+.message-content .code-lang {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: lowercase;
+    letter-spacing: 1px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* 代码操作按钮容器 */
+.message-content .code-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* 代码复制和下载按钮 */
+.message-content .code-copy-btn,
+.message-content .code-download-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.message-content .code-copy-btn:hover,
+.message-content .code-download-btn:hover {
+    background-color: rgba(0, 102, 255, 0.2);
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 102, 255, 0.3);
+}
+
+/* 代码块样式优化 */
+.message-content pre {
+    margin: 0;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 0;
+    overflow-x: auto;
+}
+
+.message-content code {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background-color: transparent;
+    padding: 0;
+    border: none;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.message-content pre code {
+    display: block;
+    white-space: pre;
+    overflow-x: auto;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+}
+
+/* 确保代码块内容可以被选中 */
+.message-content pre,
+.message-content code {
+    user-select: text;
+    cursor: text;
+}
+
+/* 确保表格内容可以被选中和复制 */
+.message-content table {
+    user-select: text;
+    cursor: text;
+}
+
+/* 修复闪烁效果与流光效果冲突 - 移除message-content上的hologram类冲突 */
+.message.assistant .message-content {
+    /* 确保只应用流光效果，不应用闪烁效果 */
+    animation: none !important;
+    opacity: 1 !important;
+}
+
+/* 打字机效果 */
+.typewriter {
+    overflow: hidden;
+    border-right: 2px solid var(--neon-cyan);
+    white-space: nowrap;
+    margin: 0 auto;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink-caret {
+    from, to {
+        border-color: transparent;
+    }
+    50% {
+        border-color: var(--neon-cyan);
+    }
+}
+
+/* 滚动条科幻样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+    transition: all var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--shadow-color);
+}
+
+/* 滚动条角落 */
+::-webkit-scrollbar-corner {
+    background: var(--bg-tertiary);
+}
+
+/* 选择文本样式 */
+::selection {
+    background-color: rgba(0, 255, 255, 0.3);
+    color: var(--text-primary);
+}
+
+::-moz-selection {
+    background-color: rgba(0, 255, 255, 0.3);
+    color: var(--text-primary);
+}
+
+/* 输入框聚焦效果 */
+.message-input:focus {
+    animation: inputFocus 0.5s ease-in-out;
+}
+
+@keyframes inputFocus {
+    0%, 100% {
+        box-shadow: 0 0 10px var(--shadow-color);
+    }
+    50% {
+        box-shadow: 0 0 20px var(--shadow-color), 0 0 30px var(--shadow-color);
+    }
+}
+
+/* 发送按钮脉冲效果 */
+.send-btn {
+    animation: sendBtnPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes sendBtnPulse {
+    from {
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+    }
+}
+
+/* 复制成功提示动画 */
+.copy-toast {
+    animation: copyToastSlide 2.3s ease-in-out;
+}
+
+@keyframes copyToastSlide {
+    0% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    10% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    90% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
